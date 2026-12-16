@@ -1,0 +1,9 @@
+{
+  "schema": "aicde-chip/v1",
+  "name": "XOR Gate",
+  "author": "AICDE",
+  "license": "MIT",
+  "description": "2-input exclusive-OR logic gate. OUT = A xor B.",
+  "pins": ["A", "B", "OUT", "GND", "VCC"],
+  "attributes": []
+}

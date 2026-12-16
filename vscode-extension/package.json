@@ -1,0 +1,170 @@
+{
+  "name": "aicde-simulator",
+  "displayName": "AICDE Simulator",
+  "description": "AICDE (Artificial Intelligence Circuit Development Environment) — local Arduino & ESP32 simulator for VS Code. Compile, simulate, and debug embedded projects without leaving your editor. Requires an AICDE Pro subscription; 30-day free trial included.",
+  "version": "0.2.0",
+  "publisher": "aicde",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davidmonterocrespo24/velxio"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Testing",
+    "Education"
+  ],
+  "keywords": [
+    "arduino",
+    "esp32",
+    "simulator",
+    "emulator",
+    "embedded",
+    "micropython",
+    "raspberry-pi-pico",
+    "wokwi",
+    "electronics"
+  ],
+  "activationEvents": [
+    "workspaceContains:aicde.toml",
+    "workspaceContains:diagram.json",
+    "onUri"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "aicde.openSimulator",
+        "title": "Open Simulator",
+        "category": "AICDE",
+        "icon": "$(circuit-board)"
+      },
+      {
+        "command": "velxio.compile",
+        "title": "Compile Sketch",
+        "category": "AICDE",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "aicde.run",
+        "title": "Run Simulation",
+        "category": "AICDE",
+        "icon": "$(play)"
+      },
+      {
+        "command": "aicde.stop",
+        "title": "Stop Simulation",
+        "category": "AICDE",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "aicde.selectBoard",
+        "title": "Select Board",
+        "category": "AICDE",
+        "icon": "$(list-selection)"
+      },
+      {
+        "command": "aicde.signIn",
+        "title": "Sign In",
+        "category": "AICDE",
+        "icon": "$(sign-in)"
+      },
+      {
+        "command": "aicde.pasteLicenseKey",
+        "title": "Paste License Key",
+        "category": "AICDE",
+        "icon": "$(key)"
+      },
+      {
+        "command": "aicde.signOut",
+        "title": "Sign Out",
+        "category": "AICDE",
+        "icon": "$(sign-out)"
+      },
+      {
+        "command": "aicde.showLicenseStatus",
+        "title": "Show License Status",
+        "category": "AICDE",
+        "icon": "$(info)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "aicde.run",
+          "when": "resourceExtname == .ino || resourceExtname == .py",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "AICDE Simulator",
+      "properties": {
+        "aicde.defaultBoard": {
+          "type": "string",
+          "default": "arduino-uno",
+          "enum": [
+            "arduino-uno",
+            "arduino-nano",
+            "arduino-mega",
+            "raspberry-pi-pico",
+            "pi-pico-w",
+            "esp32",
+            "esp32-s3",
+            "esp32-c3",
+            "attiny85"
+          ],
+          "description": "Default board type for new projects"
+        },
+        "aicde.autoStartBackend": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the compilation backend when needed"
+        },
+        "aicde.backendPort": {
+          "type": "number",
+          "default": 0,
+          "description": "Fixed port for the backend (0 = auto-assign)"
+        },
+        "aicde.arduinoCliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to arduino-cli executable (leave empty to auto-detect)"
+        },
+        "aicde.licenseApiBase": {
+          "type": "string",
+          "default": "https://velxio.dev",
+          "description": "Base URL for license validation. Override only if you're an AICDE developer testing against a staging environment."
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": "diagram.json",
+        "url": "./schemas/diagram.schema.json"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "npm run build:extension && npm run build:webview",
+    "build:extension": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --sourcemap",
+    "build:webview": "cd webview && npm run build",
+    "watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node18 --sourcemap --watch",
+    "lint": "eslint src/",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.28.1",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "@iarna/toml": "^2.2.5"
+  }
+}

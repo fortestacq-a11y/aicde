@@ -1,0 +1,9 @@
+{
+  "schema": "aicde-chip/v1",
+  "name": "Inverter",
+  "author": "AICDE",
+  "license": "MIT",
+  "description": "Single-input logic inverter — OUT = !IN",
+  "pins": ["IN", "OUT", "GND", "VCC"],
+  "attributes": []
+}
