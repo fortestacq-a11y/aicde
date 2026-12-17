@@ -10,7 +10,7 @@ An open-source multi-board emulator and circuit simulator. Write Arduino C++, Mi
 
 ![Visitors](https://visitor-badge.laobi.icu/badge?page_id=davidmonterocrespo24/velxio)
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-velxio.dev-007acc?style=for-the-badge)](https://velxio.dev)
-[![Docker Image](https://img.shields.io/badge/Docker-ghcr.io%2Fdavidmonterocrespo24%2Faicde-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/davidmonterocrespo24/velxio/pkgs/container/aicde)
+[![Docker Image](https://img.shields.io/badge/Docker-fortestacq%2Faicde-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://hub.docker.com/r/fortestacq/aicde)
 [![GitHub stars](https://img.shields.io/github/stars/davidmonterocrespo24/velxio?style=for-the-badge)](https://github.com/davidmonterocrespo24/velxio/stargazers)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/3mARjJrh4E)
 [![License: AGPLv3](https://img.shields.io/badge/License-AGPL%20v3-blue?style=for-the-badge)](LICENSE)
@@ -66,7 +66,7 @@ docker run -d \
   -v aicde-arduino-user-libs:/root/Arduino \
   -v aicde-ccache:/var/cache/ccache \
   -v aicde-build:/var/lib/aicde-build \
-  ghcr.io/davidmonterocrespo24/velxio:master
+  docker.io/fortestacq/aicde:latest
 ```
 
 Then open <http://localhost:3080>. Tail logs any time with
@@ -258,7 +258,7 @@ docker run -d \
   -v aicde-arduino-user-libs:/root/Arduino \
   -v aicde-ccache:/var/cache/ccache \
   -v aicde-build:/var/lib/aicde-build \
-  ghcr.io/davidmonterocrespo24/velxio:master
+  docker.io/fortestacq/aicde:latest
 ```
 
 Open <http://localhost:3080>.
